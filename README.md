@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rahba Center — Website
 
-## Getting Started
+Bilingual (Arabic / English) website for **Rahba Center**, a women's training & production center in Tangier.
+Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · lucide-react.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000  → redirects to /ar or /en from the browser language
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| URL | Page |
+|---|---|
+| `/ar`, `/en` | Home (hero, obstacles, pathway, how it works, categories, featured trainings, production/community/entrepreneurship, team, comparison, prices, FAQ, CTA) |
+| `/[lang]/trainings` | All trainings, filter by category (`?category=fashion`) |
+| `/[lang]/trainings/[slug]` | Training details + sticky registration card |
+| `/[lang]/register` | Registration form (`?training=<slug>` preselects the training) |
+| `/[lang]/contact` | Address, phone, email, WhatsApp, Instagram, map |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where to edit content
 
-## Learn More
+- **Trainings, trainers, prices** → `src/lib/trainings.ts` (both languages side by side).
+  Durations, schedules and module lists are drafts — search for `TO CONFIRM`.
+- **All page text** → `src/lib/dictionaries/en.ts` and `ar.ts`.
+- **Phone, WhatsApp, email, address, Instagram** → `src/lib/site.ts`.
+- **Colors & fonts** → `src/app/globals.css` (`@theme`) and `src/app/[lang]/layout.tsx`.
 
-To learn more about Next.js, take a look at the following resources:
+## Photos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Trainings currently use illustrated placeholders (`src/components/TrainingVisual.tsx`).
+To use real photos from Instagram, add files in `public/images/trainings/<slug>.jpg` and render them with `next/image` inside `TrainingVisual`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Registrations
 
-## Deploy on Vercel
+The form (`src/app/actions/register.ts`) validates the data and appends it to `data/registrations.json`,
+then offers the visitor a prefilled WhatsApp message to the center.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`data/registrations.json` only works on a server with a persistent disk (a VPS). On Vercel/serverless hosting,
+replace `saveRegistration()` with a database (Supabase / Neon), a Google Sheet, or an email (Resend).

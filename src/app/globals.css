@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Rahba brand: warm beige paper, deep coffee brown, bronze from the RB logo */
+  --color-cream: #f5efe7;
+  --color-paper: #fffcf7;
+  --color-ink: #3d2b22;
+  --color-ink-soft: #5a4437;
+  --color-muted: #7d6a5d;
+  --color-line: #e7dccf;
+  --color-clay: #98694a; /* bronze — primary buttons & highlights */
+  --color-clay-dark: #7a5236;
+  --color-rose: #efe3d5; /* soft beige tint */
+  --color-rose-deep: #c9a27c; /* light bronze on dark backgrounds */
+  --color-sage: #6b7556; /* olive leaf accent from the posters */
+  --color-sage-soft: #e6e7da;
+  --color-gold: #b8915f;
+  --color-gold-soft: #f3e8d6;
+  --color-whatsapp: #25d366;
+
+  --font-sans: var(--font-jakarta), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), Georgia, serif;
+
+  --radius-card: 1.5rem;
+  --shadow-soft: 0 1px 2px rgb(61 43 34 / 0.04), 0 8px 24px -12px rgb(61 43 34 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(61 43 34 / 0.05), 0 24px 48px -20px rgb(61 43 34 / 0.28);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html[lang="ar"] {
+  --font-sans: var(--font-arabic), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Arabic reads better with a touch more line height */
+html[lang="ar"] body {
+  line-height: 1.75;
+}
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] .font-display {
+  font-family: var(--font-arabic-display), var(--font-arabic), serif;
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Scroll reveal (toggled by <Reveal>) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.animate-pop {
+  animation: pop-in 0.6s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Brand serif for big Latin headings (like the "RAHBA" wordmark on the posters) */
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] .font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* One highlighted word per headline: serif italic in Latin, same font in Arabic */
+.accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+}
+html[lang="ar"] .accent {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+}
+
+/* Programs marquee (pauses on hover, off for reduced motion) */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
 }
