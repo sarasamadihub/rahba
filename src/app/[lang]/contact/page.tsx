@@ -4,7 +4,8 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { hasLocale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionaries";
 import { site, whatsappLink } from "@/lib/site";
-import { ButtonLink, Container, Eyebrow, InstagramIcon, WhatsAppIcon } from "@/components/ui";
+import { Button, Container, InstagramIcon, WhatsAppIcon } from "@/components/ui";
+import { PageHero } from "@/components/layout/PageHero";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
   return {
     title: dict.nav.contact,
     description: dict.contactPage.sub,
-    alternates: { languages: { en: "/en/contact", ar: "/ar/contact" } },
+    alternates: { canonical: `/${lang}/contact`, languages: { en: "/en/contact", ar: "/ar/contact" } },
   };
 }
 
@@ -31,40 +32,41 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   ];
 
   return (
-    <section className="pb-24 pt-12">
-      <Container>
-        <div className="mb-12 max-w-2xl">
-          <Eyebrow>{dict.nav.contact}</Eyebrow>
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">{c.title}</h1>
-          <p className="mt-4 text-lg text-muted">{c.sub}</p>
-        </div>
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div className="space-y-4">
+    <>
+      <PageHero badge={dict.nav.contact} title={c.title} sub={c.sub} />
+      <section className="pb-24">
+        <Container className="grid gap-5 lg:grid-cols-[1fr_1.15fr]">
+          <div className="min-w-0 space-y-3">
             {rows.map((r) => (
-              <div key={r.label} className="flex gap-4 rounded-[var(--radius-card)] border border-line bg-paper p-6">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-rose text-clay">
+              <div key={r.label} className="flex gap-4 rounded-[var(--radius-card)] bg-surface p-5">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-brand shadow-sm">
                   <r.icon className="h-5 w-5" />
                 </span>
-                <div>
-                  <p className="text-sm text-muted">{r.label}</p>
+                <div className="min-w-0">
+                  <p className="text-[13px] text-muted">{r.label}</p>
                   {r.href ? (
-                    <a href={r.href} dir={r.ltr ? "ltr" : undefined} className="text-lg font-semibold hover:text-clay">{r.value}</a>
+                    <a href={r.href} dir={r.ltr ? "ltr" : undefined} className="text-[16px] font-semibold text-ink [overflow-wrap:anywhere] hover:text-brand sm:text-[17px]">
+                      {r.value}
+                    </a>
                   ) : (
-                    <p className="text-lg font-semibold">{r.value}</p>
+                    <p className="text-[16px] font-semibold text-ink sm:text-[17px]">{r.value}</p>
                   )}
                 </div>
               </div>
             ))}
-            <div className="flex flex-wrap gap-3 pt-2">
-              <ButtonLink href={whatsappLink(dict.register.waIntro)} variant="whatsapp" external>
+            <div className="flex flex-wrap gap-3 pt-3">
+              <Button href={whatsappLink(dict.register.waIntro)} variant="whatsapp" size="lg" external>
                 <WhatsAppIcon /> WhatsApp
-              </ButtonLink>
-              <ButtonLink href={site.instagram} variant="secondary" external>
-                <InstagramIcon /> {site.instagramHandle}
-              </ButtonLink>
+              </Button>
+              <Button href={site.instagram} variant="secondary" size="lg" external>
+                <InstagramIcon className="h-[18px] w-[18px] text-brand" /> <span dir="ltr">{site.instagramHandle}</span>
+              </Button>
+              <Button href={`/${lang}/register`} size="lg" arrow>
+                {dict.nav.register}
+              </Button>
             </div>
           </div>
-          <div className="min-h-[420px] overflow-hidden rounded-[var(--radius-card)] border border-line bg-paper">
+          <div className="min-h-[420px] overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface">
             <iframe
               title={c.address}
               src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
@@ -73,8 +75,8 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-        </div>
-      </Container>
-    </section>
+        </Container>
+      </section>
+    </>
   );
 }

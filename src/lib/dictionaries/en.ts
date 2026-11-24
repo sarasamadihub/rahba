@@ -5,6 +5,8 @@ const en = {
       "Sewing, fashion design, beauty, languages and entrepreneurship trainings for women in Tangier. Learn a skill, build your income, live better.",
   },
   nav: {
+    home: "Home",
+    pathway: "Rahba path",
     trainings: "Trainings",
     about: "About",
     how: "How it works",
@@ -54,7 +56,7 @@ const en = {
   stats: [
     { value: "7,000+", label: "women following our journey" },
     { value: "11", label: "practical trainings" },
-    { value: "200", label: "MAD/month — programs from" },
+    { value: "200", prefix: "From", label: "MAD / month" },
     { value: "1", label: "place to learn, produce & earn" },
   ],
   problem: {
@@ -84,7 +86,7 @@ const en = {
   },
   solution: {
     eyebrow: "Our approach",
-    title: "More than a training center —",
+    title: "More than a training center,",
     accent: "a path to independence.",
     text: "Rahba connects learning with practice, production and entrepreneurship. You learn a craft, build confidence, take part in real production and get support to start earning.",
   },
