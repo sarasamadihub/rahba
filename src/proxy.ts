@@ -1,18 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, locales } from "@/lib/i18n";
 
-function preferredLocale(request: NextRequest) {
-  const header = request.headers.get("accept-language") ?? "";
-  const langs = header.split(",").map((part) => part.split(";")[0].trim().slice(0, 2).toLowerCase());
-  return langs.find((l) => (locales as readonly string[]).includes(l)) ?? defaultLocale;
-}
-
+/**
+ * Any URL without a language prefix goes to the Arabic site (/ → /ar), whatever the browser's language.
+ * Visitors can still switch to English with the language button (/en/...).
+ */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
   if (hasLocale) return;
 
-  request.nextUrl.pathname = `/${preferredLocale(request)}${pathname}`;
+  request.nextUrl.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(request.nextUrl);
 }
 
