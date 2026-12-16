@@ -13,10 +13,12 @@ import { site } from "@/lib/site";
  * (YouTube via youtube-nocookie, or a local MP4). Source is set in `site.vsl` (src/lib/site.ts).
  */
 export function VslVideo({ lang, className }: { lang: Locale; className?: string }) {
-  const [playing, setPlaying] = useState(false);
-  const { youtubeId, mp4 } = site.vsl;
+  const { youtubeId, mp4, vertical, autoplay } = site.vsl;
+  // With autoplay the player starts right away (muted); otherwise it waits for a click on the poster.
+  const [playing, setPlaying] = useState(autoplay);
+  const muted = autoplay && playing;
   const hasVideo = Boolean(youtubeId || mp4);
-  const poster = photos.patternClass;
+  const poster = photos.cuttingTable;
   const t =
     lang === "ar"
       ? { title: "تعرّفي على مركز رحبة", play: "تشغيل الفيديو", soon: "الفيديو قريباً" }
@@ -29,17 +31,19 @@ export function VslVideo({ lang, className }: { lang: Locale; className?: string
         className,
       )}
     >
-      <div className="relative aspect-video overflow-hidden rounded-[1.25rem] bg-ink">
+      <div className={clsx("relative overflow-hidden rounded-[1.25rem] bg-ink", vertical ? "aspect-[9/16]" : "aspect-video")}>
         {playing && youtubeId ? (
           <iframe
             className="absolute inset-0 h-full w-full"
-            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1${
+              autoplay ? `&mute=1&loop=1&playlist=${youtubeId}` : ""
+            }`}
             title={t.title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
           />
         ) : playing && mp4 ? (
-          <video className="absolute inset-0 h-full w-full bg-black object-contain" src={mp4} poster={poster.src} controls autoPlay playsInline />
+          <video className="absolute inset-0 h-full w-full bg-black object-contain" src={mp4} poster={poster.src} controls autoPlay muted={muted} loop={autoplay} playsInline />
         ) : (
           <button
             type="button"
@@ -53,7 +57,7 @@ export function VslVideo({ lang, className }: { lang: Locale; className?: string
               alt={poster.alt[lang]}
               fill
               priority
-              sizes="(min-width: 768px) 680px, 92vw"
+              sizes={vertical ? "(min-width: 1024px) 250px, 60vw" : "(min-width: 768px) 680px, 92vw"}
               className="object-cover object-[50%_30%] transition duration-700 group-enabled:group-hover:scale-[1.03]"
             />
             <span className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/10" aria-hidden />

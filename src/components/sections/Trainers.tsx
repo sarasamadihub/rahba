@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import type { Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/dictionaries";
@@ -12,7 +13,7 @@ export function Trainers({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <Reveal>
           <SectionHeader badge={dict.trainers.eyebrow} title={dict.trainers.title} />
         </Reveal>
-        <div className="swipe-row mt-14 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 sm:[&>*]:min-w-0">
+        <div className="swipe-row mt-14 sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 sm:[&>*]:min-w-0 sm:[&>*]:basis-[calc((100%-1.25rem)/2)] lg:[&>*]:basis-[calc((100%-2.5rem)/3)]">
           {Object.values(trainers).map((tr, i) => (
             <Reveal as="article" key={tr.initials} delay={i * 0.1} className="group rounded-[var(--radius-card)] bg-surface p-2.5">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.15rem] bg-brand-soft">
@@ -30,7 +31,17 @@ export function Trainers({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               </div>
               <div className="px-3.5 pb-4 pt-5">
                 <h3 className="text-lg font-semibold text-ink sm:text-xl">{tr.name[lang]}</h3>
-                <p className="mt-1 text-[13px] font-medium text-brand">{tr.role[lang]}</p>
+                <p className="mt-1 text-[13px] font-medium text-brand">
+                  {/* each role phrase stays on one line ("Socio-professional support" never breaks at its hyphen) */}
+                  {tr.role[lang].split(" · ").map((part, j, all) => (
+                    <Fragment key={part}>
+                      <span className="whitespace-nowrap">
+                        {part}
+                        {j < all.length - 1 && " ·"}
+                      </span>{" "}
+                    </Fragment>
+                  ))}
+                </p>
                 <p className="mt-3 text-[14.5px] leading-relaxed text-muted">{tr.bio[lang]}</p>
               </div>
             </Reveal>

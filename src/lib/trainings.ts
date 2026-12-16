@@ -18,7 +18,7 @@ export const categories: { id: CategoryId; label: L; tone: string }[] = [
   { id: "development", label: { en: "Growth & Business", ar: "التطوير والمقاولة" }, tone: "ink" },
 ];
 
-export type TrainerId = "sara" | "kawtar" | "bouthaina";
+export type TrainerId = "sara" | "marwa" | "widad" | "kawtar" | "bouthaina";
 
 export type Trainer = { name: L; role: L; bio: L; initials: string; photo: string };
 
@@ -33,6 +33,32 @@ export const trainers: Record<TrainerId, Trainer> = {
     initials: "SS",
     photo: "/images/team/sara-samadi.webp",
   },
+  marwa: {
+    name: { en: "Marwa Assou", ar: "الأستاذة مروى عسو" },
+    role: {
+      en: "Executive management · Hairdressing, beauty & bridal styling",
+      ar: "الإدارة التنفيذية · الحلاقة والتجميل وتزيين العرائس",
+    },
+    bio: {
+      en: "Specialist and trainer in hairdressing, beauty and the art of bridal styling, and in charge of executive management.",
+      ar: "متخصصة ومدرّبة في مجال الحلاقة والتجميل وفنون تزيين العرائس، ومكلّفة بالإدارة التنفيذية.",
+    },
+    initials: "MA",
+    photo: "/images/team/marwa-assou.webp",
+  },
+  widad: {
+    name: { en: "Widad El Bakkouri", ar: "الأستاذة وداد البكوري" },
+    role: {
+      en: "Pedagogical engineering · Socio-professional support",
+      ar: "الهندسة البيداغوجية · المواكبة السوسيو-مهنية",
+    },
+    bio: {
+      en: "Consultant in pedagogical engineering and socio-professional support: she designs Rahba's training paths and follows each woman from training to work.",
+      ar: "مستشارة في الهندسة البيداغوجية والمواكبة السوسيو-مهنية، تصمّم مسارات التكوين في رحبة وتواكب كل امرأة من التكوين إلى سوق الشغل.",
+    },
+    initials: "WB",
+    photo: "/images/team/widad-elbakkouri.webp",
+  },
   kawtar: {
     name: { en: "Kawtar Mahouten", ar: "الأستاذة كوثر مهوطن" },
     role: { en: "Fashion design · Pattern making · Modern & traditional sewing", ar: "تصميم الأزياء · الفصالة · الخياطة العصرية والبلدية" },
@@ -45,7 +71,7 @@ export const trainers: Record<TrainerId, Trainer> = {
   },
   bouthaina: {
     name: { en: "Bouthaina Nass Hssaine", ar: "الأستاذة بثينة ناس حساين" },
-    role: { en: "Digital marketing", ar: "التسويق الرقمي" },
+    role: { en: "Digital marketing coach", ar: "مدرّبة في التسويق الرقمي" },
     bio: {
       en: "Helps women sell what they make online: Instagram and WhatsApp Business, content, branding and reaching their first customers.",
       ar: "تساعد النساء على بيع منتجاتهن عبر الإنترنت: إنستغرام وواتساب بيزنس، صناعة المحتوى، العلامة التجارية والوصول إلى أول الزبناء.",
@@ -120,7 +146,7 @@ export const trainings: Training[] = [
   },
   {
     slug: "fashion-design-pattern-making",
-    photo: "patternClass",
+    photo: "fashionAtelier",
     category: "fashion",
     icon: "ruler",
     featured: true,
@@ -211,6 +237,7 @@ export const trainings: Training[] = [
     schedule: morningEvening,
     level: beginner,
     priceFrom: 250,
+    trainers: ["marwa"],
     learn: [
       { en: "Diagnose hair types and recommend care", ar: "تشخيص أنواع الشعر واقتراح العناية المناسبة" },
       { en: "Master basic and layered cuts", ar: "إتقان القصات الأساسية والمتدرجة" },
@@ -230,6 +257,7 @@ export const trainings: Training[] = [
   },
   {
     slug: "beauty-professional-makeup",
+    photo: "makeupClass",
     category: "beauty",
     icon: "sparkles",
     featured: true,
@@ -246,6 +274,7 @@ export const trainings: Training[] = [
     schedule: morningEvening,
     level: beginner,
     priceFrom: 250,
+    trainers: ["marwa"],
     learn: [
       { en: "Prepare and treat different skin types", ar: "تحضير ومعالجة أنواع البشرة المختلفة" },
       { en: "Natural, evening and bridal makeup", ar: "مكياج طبيعي، مسائي ومكياج العرائس" },
@@ -323,6 +352,7 @@ export const trainings: Training[] = [
   },
   {
     slug: "language-academy",
+    photo: "languagesWorld",
     category: "languages",
     icon: "languages",
     featured: true,

@@ -16,7 +16,6 @@ import { EditorialBlocks } from "@/components/sections/EditorialBlocks";
 import { SocialImpact } from "@/components/sections/SocialImpact";
 import { Trainers } from "@/components/sections/Trainers";
 import { Comparison } from "@/components/sections/Comparison";
-import { Pricing } from "@/components/sections/Pricing";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { FinalCta } from "@/components/sections/FinalCta";
 
@@ -50,7 +49,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <SocialImpact lang={lang} dict={dict} />
       <Trainers lang={lang} dict={dict} />
       <Comparison dict={dict} />
-      <Pricing lang={lang} dict={dict} />
 
       <section id="faq" className="bg-canvas py-20 sm:py-28 lg:py-32">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">

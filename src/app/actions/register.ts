@@ -3,6 +3,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getTraining } from "@/lib/trainings";
+import { insertRegistration, isSupabaseConfigured, type NewRegistration } from "@/lib/registrations";
 
 export type RegisterState =
   | { status: "idle" }
@@ -40,9 +41,7 @@ export async function submitRegistration(_prev: RegisterState, formData: FormDat
     return { status: "error", fields: errors, values };
   }
 
-  const record = {
-    id: crypto.randomUUID(),
-    createdAt: new Date().toISOString(),
+  const record: NewRegistration = {
     lang: clean(formData.get("lang"), 2),
     name,
     phone: phone!,
@@ -54,8 +53,8 @@ export async function submitRegistration(_prev: RegisterState, formData: FormDat
     message: clean(formData.get("message"), 1000),
   };
 
-  // On hosts without a writable disk (e.g. Vercel) saving fails: the visitor is then
-  // asked to send the registration on WhatsApp, so the center still receives it.
+  // If saving fails (database down, not configured on a host without a disk…), the visitor is
+  // asked to send the registration on WhatsApp instead, so the center still receives it.
   let stored = true;
   try {
     await saveRegistration(record);
@@ -72,11 +71,12 @@ export async function submitRegistration(_prev: RegisterState, formData: FormDat
 }
 
 /**
- * Storage: appends to data/registrations.json (fine for local use / a single VPS).
- * For Vercel or other serverless hosting, replace this with a database
- * (Supabase, Neon), a Google Sheet, or an email via Resend.
+ * Storage: Supabase when SUPABASE_URL + SUPABASE_SECRET_KEY are set (production — see supabase/registrations.sql),
+ * otherwise data/registrations.json (local development only: serverless hosts like Vercel have no writable disk).
  */
-async function saveRegistration(record: Record<string, string>) {
+async function saveRegistration(record: NewRegistration) {
+  if (isSupabaseConfigured()) return insertRegistration(record);
+
   const dir = path.join(process.cwd(), "data");
   const file = path.join(dir, "registrations.json");
   await mkdir(dir, { recursive: true });
@@ -86,6 +86,6 @@ async function saveRegistration(record: Record<string, string>) {
   } catch {
     list = [];
   }
-  list.push(record);
+  list.push({ id: crypto.randomUUID(), created_at: new Date().toISOString(), status: "new", ...record });
   await writeFile(file, JSON.stringify(list, null, 2));
 }

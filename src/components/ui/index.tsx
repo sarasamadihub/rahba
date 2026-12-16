@@ -126,8 +126,8 @@ export function LogoMark({ className = "h-9 w-9", priority }: { className?: stri
     <Image
       src="/brand/rahba-mark.png"
       alt=""
-      width={258}
-      height={282}
+      width={264}
+      height={316}
       priority={priority}
       className={clsx("object-contain", className)}
     />

@@ -44,16 +44,32 @@ Real workshop photos live in `public/images/rahba` and are declared in `src/lib/
 Trainings without a photo (`photo` in `trainings.ts`) show a branded illustration (`src/components/catalog/TrainingVisual.tsx`).
 There are no photos yet for beauty, hairdressing, embroidery, accessories, languages or academic support — add them to `photos.ts` and set `photo` on the training.
 
-## Registrations
+## Registrations & admin dashboard
 
 The form validates on the client (React Hook Form + Zod) and then calls the server action
-`src/app/actions/register.ts`, which re-validates and appends the record to `data/registrations.json`.
+`src/app/actions/register.ts`, which re-validates and saves the registration:
+
+- **Supabase** when `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set (production). Table: `supabase/registrations.sql`.
+- otherwise `data/registrations.json` (local development only; serverless hosts have no writable disk).
+
 A "registration received" message is shown only when the server saved it; if saving fails, the visitor is
 told to send the prefilled WhatsApp message instead (no fake success).
 
-`data/registrations.json` only works on a server with a persistent disk (a VPS). On Vercel/serverless hosting,
-replace `saveRegistration()` with a database (Supabase / Neon), a Google Sheet, or an email (Resend).
-**Until that is done, registrations on the Vercel deployment only reach the center through WhatsApp.**
+**Dashboard: `/admin`** (login `ADMIN_USERNAME` + `ADMIN_PASSWORD`, not indexed). Key figures, a 14-day chart,
+registrations per training, status tabs, search (name, phone, area, note), call / WhatsApp buttons, a follow-up
+status (New → Contacted → Enrolled / Cancelled), private notes, and an Excel (CSV) export. Code: `src/app/admin/`, `src/lib/registrations.ts`, `src/lib/admin-session.ts`.
+
+### Setup (once)
+
+1. Create a project on supabase.com (region: EU, e.g. Frankfurt).
+2. SQL Editor → New query → paste `supabase/registrations.sql` → Run.
+3. Copy `.env.example` to `.env.local` and fill in the 4 values (Project Settings → API: URL and the **secret** key).
+4. Add the same 4 variables in Vercel → Project → Settings → Environment Variables, then redeploy.
+
+A daily Vercel Cron (`vercel.json` → `/api/keep-alive`, free on the Hobby plan) reads the database once a day,
+so the free Supabase project is never paused for inactivity. Optionally set `CRON_SECRET` in Vercel to lock that URL.
+
+Never expose `SUPABASE_SECRET_KEY` to the browser (no `NEXT_PUBLIC_` prefix).
 
 ## SEO
 

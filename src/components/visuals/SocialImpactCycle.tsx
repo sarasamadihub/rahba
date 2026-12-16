@@ -60,7 +60,7 @@ export function SocialImpactCycle({ steps, title }: { steps: string[]; title: st
         {/* centre */}
         <div className="absolute left-1/2 top-1/2 grid h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[var(--shadow-float)] ring-1 ring-line">
           <div className="text-center">
-            <Image src="/brand/rahba-mark.png" alt="" width={258} height={282} className="mx-auto h-12 w-auto" />
+            <Image src="/brand/rahba-mark.png" alt="" width={264} height={316} className="mx-auto h-12 w-auto" />
             <p className="mt-2 px-4 text-[11px] font-medium leading-snug text-muted">{title}</p>
           </div>
         </div>

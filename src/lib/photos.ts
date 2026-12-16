@@ -4,12 +4,6 @@ export type Photo = { src: string; width: number; height: number; alt: L };
 
 /** Real photos of the center (WebP, max 1280px). Files live in /public/images/rahba. */
 export const photos = {
-  patternClass: {
-    src: "/images/rahba/pattern-class.webp",
-    width: 1280,
-    height: 1251,
-    alt: { en: "A trainer explains pattern drafting on the whiteboard", ar: "مكوّنة تشرح الفصالة على السبورة" },
-  },
   fashionStudio: {
     src: "/images/rahba/fashion-studio.webp",
     width: 960,
@@ -39,6 +33,60 @@ export const photos = {
     width: 1280,
     height: 960,
     alt: { en: "Trainees tracing and cutting patterns", ar: "متدربات يرسمن ويقصصن الباترونات" },
+  },
+  fashionAtelier: {
+    src: "/images/rahba/fashion-atelier.webp",
+    width: 516,
+    height: 387,
+    alt: { en: "Fashion design studio with dress forms and sewing machines", ar: "مشغل تصميم الأزياء مع المجسّمات وآلات الخياطة" },
+  },
+  makeupClass: {
+    src: "/images/rahba/makeup-class.webp",
+    width: 560,
+    height: 357,
+    alt: { en: "Trainees practising professional makeup on models", ar: "متدربات يطبّقن المكياج الاحترافي على العارضات" },
+  },
+  languagesWorld: {
+    src: "/images/rahba/languages-world.webp",
+    width: 1280,
+    height: 888,
+    alt: { en: "World map with people saying hello in many languages", ar: "خريطة العالم مع أشخاص يقولون مرحبا بلغات متعددة" },
+  },
+  drawingClass: {
+    src: "/images/rahba/drawing-class.webp",
+    width: 1242,
+    height: 827,
+    alt: { en: "Trainees proudly showing their fashion drawing exercises", ar: "متدربات يعرضن بفخر تمارين الرسم في تصميم الأزياء" },
+  },
+  sessionGroup: {
+    src: "/images/rahba/session-group.webp",
+    width: 960,
+    height: 1280,
+    alt: { en: "A trainer leads a group session around the workshop table", ar: "مكوّن يؤطر حصة جماعية حول طاولة الورشة" },
+  },
+  sessionTrainees: {
+    src: "/images/rahba/session-trainees.webp",
+    width: 960,
+    height: 1280,
+    alt: { en: "Trainees listening attentively during a session", ar: "متدربات يتابعن الحصة باهتمام" },
+  },
+  sessionTrainer: {
+    src: "/images/rahba/session-trainer.webp",
+    width: 960,
+    height: 1280,
+    alt: { en: "A trainer explains a lesson to the group", ar: "مكوّنة تشرح الدرس للمجموعة" },
+  },
+  sessionTable: {
+    src: "/images/rahba/session-table.webp",
+    width: 1280,
+    height: 960,
+    alt: { en: "Women around the table in the fashion design classroom", ar: "نساء حول الطاولة في قاعة تصميم الأزياء" },
+  },
+  sessionPresentation: {
+    src: "/images/rahba/session-presentation.webp",
+    width: 960,
+    height: 1280,
+    alt: { en: "A presentation for trainees in the Rahba classroom", ar: "عرض تقديمي للمتدربات في قاعة رحبة" },
   },
 } satisfies Record<string, Photo>;
 

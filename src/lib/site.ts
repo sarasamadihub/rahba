@@ -17,9 +17,11 @@ export const site = {
    * Hero video (VSL). Set ONE of them:
    * - youtubeId: the id from a YouTube link (youtube.com/watch?v=<id>)
    * - mp4: a file in /public, e.g. "/videos/rahba-vsl.mp4"
+   * - autoplay: start playing on page load (muted — browsers block autoplay with sound; viewers unmute in the player)
+   * - vertical: true for a portrait video (YouTube Shorts, 9:16), false for 16:9
    * While both are empty the hero shows the poster with a "coming soon" label.
    */
-  vsl: { youtubeId: "", mp4: "" },
+  vsl: { youtubeId: "RXjNACrIjDs", mp4: "", vertical: false, autoplay: true },
 };
 
 export const whatsappLink = (text: string) =>

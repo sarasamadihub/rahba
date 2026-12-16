@@ -24,7 +24,7 @@ export function FinalCta({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
             {/* layered workshop photos */}
             <div className="mx-auto mb-10 flex w-fit items-center" aria-hidden>
-              {[photos.patternClass, photos.fabricMeasuring, photos.teamMeeting].map((p, i) => (
+              {[photos.cuttingTable, photos.fabricMeasuring, photos.teamMeeting].map((p, i) => (
                 <div
                   key={p.src}
                   className="relative h-16 w-16 overflow-hidden rounded-2xl border-4 border-ink shadow-[0_12px_30px_-10px_rgb(0_0_0/0.6)] ring-1 ring-white/10 -ms-3 first:ms-0 sm:h-20 sm:w-20"

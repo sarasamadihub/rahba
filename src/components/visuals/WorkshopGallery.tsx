@@ -9,18 +9,31 @@ import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 
 export type GalleryPhoto = { src: string; width: number; height: number; alt: string };
 
-const spans = [
-  "col-span-2 row-span-2", // large
-  "row-span-2",
-  "row-span-2",
-  "col-span-2",
-  "",
-  "",
-];
+const LARGE = "col-span-2 row-span-2";
+const TALL = "row-span-2";
+const WIDE = "col-span-2";
+
+/**
+ * Grid spans for any number of photos. Photos go in blocks of 6 (large, tall, tall, wide, small, small = 4 columns × 3 rows);
+ * a shorter last block gets a pattern that still fills its rows, on desktop (4 columns) and phones (2 columns).
+ */
+const spansFor = (count: number) => {
+  const tail: Record<number, string[]> = {
+    0: [],
+    1: ["col-span-2 md:col-span-4"],
+    2: [WIDE, WIDE],
+    3: [LARGE, TALL, TALL],
+    4: [LARGE, TALL, TALL, "col-span-2 md:col-span-4"],
+    5: [LARGE, TALL, TALL, WIDE, WIDE],
+  };
+  const full = Math.floor(count / 6);
+  return [...Array.from({ length: full }, () => [LARGE, TALL, TALL, WIDE, "", ""]).flat(), ...tail[count % 6]];
+};
 
 /** Editorial asymmetric photo grid + accessible lightbox (Embla carousel inside a dialog). */
 export function WorkshopGallery({ photos, labels }: { photos: GalleryPhoto[]; labels: { open: string; close: string; prev: string; next: string } }) {
   const [index, setIndex] = useState<number | null>(null);
+  const spans = spansFor(photos.length);
 
   return (
     <>
@@ -31,7 +44,7 @@ export function WorkshopGallery({ photos, labels }: { photos: GalleryPhoto[]; la
             type="button"
             onClick={() => setIndex(i)}
             aria-label={`${labels.open}: ${p.alt}`}
-            className={clsx("group relative overflow-hidden rounded-[1.4rem] bg-surface text-start", spans[i])}
+            className={clsx("group relative overflow-hidden rounded-[1.4rem] bg-surface text-start", spans[i] ?? "")}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
@@ -41,7 +54,7 @@ export function WorkshopGallery({ photos, labels }: { photos: GalleryPhoto[]; la
               src={p.src}
               alt={p.alt}
               fill
-              sizes={spans[i].includes("col-span-2") ? "(min-width: 768px) 620px, 100vw" : "(min-width: 768px) 310px, 50vw"}
+              sizes={(spans[i] ?? "").includes("col-span-2") ? "(min-width: 768px) 620px, 100vw" : "(min-width: 768px) 310px, 50vw"}
               className="object-cover transition duration-700 group-hover:scale-[1.04]"
             />
             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/60 to-transparent p-4 pt-12 text-[13px] font-medium text-white opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">

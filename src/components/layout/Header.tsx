@@ -66,9 +66,10 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
       <Container className="flex h-[72px] items-center justify-between gap-4">
         <Link href={`/${lang}`} className="flex items-center gap-2.5" aria-label={lang === "ar" ? "مركز رحبة — الرئيسية" : "Rahba Center — Home"}>
           <LogoMark priority className="h-9 w-9" />
-          <span className="leading-none">
+          {/* Arabic glyphs (Alexandria) are taller than the Latin ones: give them a real line height so nothing is clipped */}
+          <span className={lang === "ar" ? "leading-[1.45]" : "leading-none"}>
             <span className="block text-[17px] font-semibold tracking-tight text-ink">{lang === "ar" ? "رحبة" : "Rahba"}</span>
-            <span className="mt-1 block text-[10.5px] font-medium text-muted">
+            <span className={clsx("block text-[10.5px] font-medium text-muted", lang === "ar" ? "mt-0" : "mt-1")}>
               {lang === "ar" ? "مركز التكوين والإدماج" : "Training & Integration"}
             </span>
           </span>

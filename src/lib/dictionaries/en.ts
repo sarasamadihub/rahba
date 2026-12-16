@@ -166,6 +166,7 @@ const en = {
     title: "Rahba vs. a traditional training center",
     us: "Rahba Center",
     them: "Traditional center",
+    usTag: "The better choice",
     usItems: [
       "Practice and production from the first weeks",
       "Small groups with personal follow-up",

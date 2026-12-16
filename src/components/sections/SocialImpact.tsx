@@ -39,7 +39,7 @@ export function SocialImpact({ lang, dict }: { lang: Locale; dict: Dictionary })
                 <Image src={photos.cuttingTable.src} alt={photos.cuttingTable.alt[lang]} fill sizes="(min-width: 1024px) 320px, 55vw" className="object-cover" />
               </div>
               <div className="relative aspect-square overflow-hidden rounded-[1.5rem]">
-                <Image src={photos.patternClass.src} alt={photos.patternClass.alt[lang]} fill sizes="(min-width: 1024px) 240px, 40vw" className="object-cover" />
+                <Image src={photos.fabricMeasuring.src} alt={photos.fabricMeasuring.alt[lang]} fill sizes="(min-width: 1024px) 240px, 40vw" className="object-cover" />
               </div>
               <div className="relative aspect-square overflow-hidden rounded-[1.5rem]">
                 <Image src={photos.fashionStudio.src} alt={photos.fashionStudio.alt[lang]} fill sizes="(min-width: 1024px) 240px, 40vw" className="object-cover object-top" />
