@@ -88,6 +88,48 @@ export const photos = {
     height: 1280,
     alt: { en: "A presentation for trainees in the Rahba classroom", ar: "عرض تقديمي للمتدربات في قاعة رحبة" },
   },
+  academicClass: {
+    src: "/images/rahba/academic-class.webp",
+    width: 800,
+    height: 533,
+    alt: { en: "Students working at their desks in a classroom", ar: "تلاميذ يشتغلون على مكاتبهم داخل القسم" },
+  },
+  bacExam: {
+    src: "/images/rahba/bac-exam.webp",
+    width: 679,
+    height: 452,
+    alt: { en: "A candidate writing during an exam", ar: "مترشحة تكتب أثناء الامتحان" },
+  },
+  embroidery: {
+    src: "/images/rahba/embroidery.webp",
+    width: 1000,
+    height: 666,
+    alt: { en: "Hands embroidering a leaf on a hoop with colourful threads", ar: "يدان تطرّزان ورقة على إطار التطريز مع خيوط ملونة" },
+  },
+  sewingMachine: {
+    src: "/images/rahba/sewing-machine.webp",
+    width: 1000,
+    height: 667,
+    alt: { en: "A trainee sewing on a professional machine", ar: "متدربة تخيط على آلة خياطة مهنية" },
+  },
+  lawScales: {
+    src: "/images/rahba/law-scales.webp",
+    width: 616,
+    height: 324,
+    alt: { en: "The scales of justice", ar: "ميزان العدالة" },
+  },
+  bagAccessories: {
+    src: "/images/rahba/bag-accessories.webp",
+    width: 749,
+    height: 410,
+    alt: { en: "Leather handle, zip and metal fittings for bag making", ar: "مقبض جلدي وسحّاب وإكسسوارات معدنية لصناعة الحقائب" },
+  },
+  bridalStyling: {
+    src: "/images/rahba/bridal-styling.webp",
+    width: 1004,
+    height: 500,
+    alt: { en: "A stylist placing a tiara on a bride", ar: "مزيّنة تضع التاج على رأس العروس" },
+  },
 } satisfies Record<string, Photo>;
 
 export type PhotoId = keyof typeof photos;

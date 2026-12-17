@@ -19,6 +19,8 @@ const en = {
   common: {
     from: "From",
     perMonth: "MAD / month",
+    currency: "MAD",
+    perSession: "MAD / session",
     onRequest: "Price on request",
     viewDetails: "View details",
     registerNow: "Register now",
@@ -38,7 +40,7 @@ const en = {
     title2: "Build your",
     accent: "income.",
     title3: "Live better.",
-    sub: "Rahba is a welcoming space where women in Tangier learn sewing, fashion, beauty, languages and business — and turn what they learn into real work.",
+    sub: "Rahba is a training and production space where women in Tangier learn sewing, fashion, beauty, languages and business — and turn what they learn into real work and a real business that changes their lives for the better.",
     bullets: [
       "Hands-on from the first session",
       "Small groups, morning or evening",
@@ -234,6 +236,7 @@ const en = {
     trainer: "Your trainer",
     related: "You may also like",
     sideTitle: "Join the next group",
+    offersTitle: "Prices & offers",
     sideNote: "Free orientation call before you commit.",
     certificate: "Certificate on completion",
     practice: "Practical, hands-on sessions",

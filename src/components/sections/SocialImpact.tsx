@@ -7,7 +7,6 @@ import { whatsappLink } from "@/lib/site";
 import { Badge, Button, Container } from "@/components/ui";
 import { Float, Reveal } from "@/components/motion/Reveal";
 import { AmbientGradient } from "@/components/visuals/AmbientGradient";
-import { SocialImpactCycle } from "@/components/visuals/SocialImpactCycle";
 
 export function SocialImpact({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const p = dict.products;
@@ -56,18 +55,6 @@ export function SocialImpact({ lang, dict }: { lang: Locale; dict: Dictionary })
               </div>
             </Float>
           </Reveal>
-        </div>
-
-        <div className="mt-24 rounded-[2rem] border border-line/70 bg-white px-5 py-12 sm:px-10 lg:mt-28 lg:py-16">
-          <Reveal className="mx-auto max-w-xl text-center">
-            <Badge className="mb-4">{p.cycleTitle}</Badge>
-          </Reveal>
-          <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
-            <SocialImpactCycle steps={p.cycle} title={p.cycleTitle} />
-            <Reveal>
-              <p className="text-xl font-medium leading-relaxed text-ink sm:text-2xl">{p.closing}</p>
-            </Reveal>
-          </div>
         </div>
       </Container>
     </section>

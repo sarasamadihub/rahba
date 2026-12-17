@@ -3,7 +3,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getTraining } from "@/lib/trainings";
-import { insertRegistration, isSupabaseConfigured, type NewRegistration } from "@/lib/registrations";
+import { updateTag } from "next/cache";
+import { REGISTRATIONS_TAG, insertRegistration, isSupabaseConfigured, type NewRegistration } from "@/lib/registrations";
 
 export type RegisterState =
   | { status: "idle" }
@@ -75,7 +76,11 @@ export async function submitRegistration(_prev: RegisterState, formData: FormDat
  * otherwise data/registrations.json (local development only: serverless hosts like Vercel have no writable disk).
  */
 async function saveRegistration(record: NewRegistration) {
-  if (isSupabaseConfigured()) return insertRegistration(record);
+  if (isSupabaseConfigured()) {
+    await insertRegistration(record);
+    updateTag(REGISTRATIONS_TAG); // the admin dashboard shows the new registration right away
+    return;
+  }
 
   const dir = path.join(process.cwd(), "data");
   const file = path.join(dir, "registrations.json");

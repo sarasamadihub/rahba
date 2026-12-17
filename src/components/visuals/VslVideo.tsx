@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { Play } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
@@ -14,10 +14,36 @@ import { site } from "@/lib/site";
  */
 export function VslVideo({ lang, className }: { lang: Locale; className?: string }) {
   const { youtubeId, mp4, vertical, autoplay } = site.vsl;
-  // With autoplay the player starts right away (muted); otherwise it waits for a click on the poster.
-  const [playing, setPlaying] = useState(autoplay);
-  const muted = autoplay && playing;
   const hasVideo = Boolean(youtubeId || mp4);
+  // The poster always paints first. With autoplay, the (heavy) player is only mounted once the page has finished
+  // loading and the browser is idle, so it never slows down the first view; on slow or data-saver connections it
+  // waits for a click instead. A click always starts the video with sound.
+  const [playing, setPlaying] = useState(false);
+  const [auto, setAuto] = useState(false);
+  const muted = auto;
+
+  useEffect(() => {
+    if (!autoplay || !hasVideo) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (conn?.saveData || /(^|-)2g$|^3g$/.test(conn?.effectiveType ?? "")) return;
+    let idleId: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      const go = () => {
+        setAuto(true);
+        setPlaying(true);
+      };
+      if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(go, { timeout: 3000 });
+      else timer = setTimeout(go, 1500);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      if (timer) clearTimeout(timer);
+    };
+  }, [autoplay, hasVideo]);
   const poster = photos.cuttingTable;
   const t =
     lang === "ar"
@@ -36,14 +62,14 @@ export function VslVideo({ lang, className }: { lang: Locale; className?: string
           <iframe
             className="absolute inset-0 h-full w-full"
             src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1${
-              autoplay ? `&mute=1&loop=1&playlist=${youtubeId}` : ""
+              auto ? `&mute=1&loop=1&playlist=${youtubeId}` : ""
             }`}
             title={t.title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
           />
         ) : playing && mp4 ? (
-          <video className="absolute inset-0 h-full w-full bg-black object-contain" src={mp4} poster={poster.src} controls autoPlay muted={muted} loop={autoplay} playsInline />
+          <video className="absolute inset-0 h-full w-full bg-black object-contain" src={mp4} poster={poster.src} controls autoPlay muted={muted} loop={auto} playsInline />
         ) : (
           <button
             type="button"

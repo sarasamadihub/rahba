@@ -8,11 +8,14 @@ import { TrainingVisual } from "./TrainingVisual";
 
 export function Price({ training, dict, className, big }: { training: Training; dict: Dictionary; className?: string; big?: boolean }) {
   if (training.priceFrom == null) return <span className={className}>{dict.common.onRequest}</span>;
+  const unit = { month: dict.common.perMonth, total: dict.common.currency, session: dict.common.perSession }[training.priceUnit ?? "month"];
   return (
     <span className={className}>
       <span className="text-muted">{dict.common.from} </span>
-      <strong className={big ? "text-4xl font-semibold tracking-tight text-ink" : "font-semibold text-ink"}>{training.priceFrom}</strong>{" "}
-      <span className="text-muted">{dict.common.perMonth}</span>
+      <strong className={big ? "text-4xl font-semibold tracking-tight text-ink" : "font-semibold text-ink"}>
+        {training.priceFrom.toLocaleString("en-US")}
+      </strong>{" "}
+      <span className="text-muted">{unit}</span>
     </span>
   );
 }

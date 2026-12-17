@@ -14,7 +14,8 @@ export function Trainers({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           <SectionHeader badge={dict.trainers.eyebrow} title={dict.trainers.title} />
         </Reveal>
         <div className="swipe-row mt-14 sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 sm:[&>*]:min-w-0 sm:[&>*]:basis-[calc((100%-1.25rem)/2)] lg:[&>*]:basis-[calc((100%-2.5rem)/3)]">
-          {Object.values(trainers).map((tr, i) => (
+          {/* Sara Samadi sits in the middle of the first row; Widad opens the second row. */}
+          {(["marwa", "sara", "bouthaina", "kawtar", "widad"] as const).map((id) => trainers[id]).map((tr, i) => (
             <Reveal as="article" key={tr.initials} delay={i * 0.1} className="group rounded-[var(--radius-card)] bg-surface p-2.5">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.15rem] bg-brand-soft">
                 <Image

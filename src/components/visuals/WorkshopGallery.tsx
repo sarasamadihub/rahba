@@ -31,13 +31,28 @@ const spansFor = (count: number) => {
 };
 
 /** Editorial asymmetric photo grid + accessible lightbox (Embla carousel inside a dialog). */
-export function WorkshopGallery({ photos, labels }: { photos: GalleryPhoto[]; labels: { open: string; close: string; prev: string; next: string } }) {
+export function WorkshopGallery({
+  photos,
+  labels,
+  square,
+}: {
+  photos: GalleryPhoto[];
+  labels: { open: string; close: string; prev: string; next: string };
+  /** Simple row of equal square photos instead of the asymmetric grid. */
+  square?: boolean;
+}) {
   const [index, setIndex] = useState<number | null>(null);
-  const spans = spansFor(photos.length);
+  const spans = square ? photos.map(() => "aspect-square") : spansFor(photos.length);
 
   return (
     <>
-      <div className="grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[200px] md:grid-cols-4 md:gap-4 lg:auto-rows-[230px]">
+      <div
+        className={
+          square
+            ? "grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-4"
+            : "grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[200px] md:grid-cols-4 md:gap-4 lg:auto-rows-[230px]"
+        }
+      >
         {photos.map((p, i) => (
           <motion.button
             key={p.src}
@@ -54,7 +69,13 @@ export function WorkshopGallery({ photos, labels }: { photos: GalleryPhoto[]; la
               src={p.src}
               alt={p.alt}
               fill
-              sizes={(spans[i] ?? "").includes("col-span-2") ? "(min-width: 768px) 620px, 100vw" : "(min-width: 768px) 310px, 50vw"}
+              sizes={
+                square
+                  ? "(min-width: 640px) 420px, 100vw"
+                  : (spans[i] ?? "").includes("col-span-2")
+                    ? "(min-width: 768px) 620px, 100vw"
+                    : "(min-width: 768px) 310px, 50vw"
+              }
               className="object-cover transition duration-700 group-hover:scale-[1.04]"
             />
             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/60 to-transparent p-4 pt-12 text-[13px] font-medium text-white opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">

@@ -2,9 +2,15 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { refresh } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { ADMIN_COOKIE, checkCredentials, createSessionValue, isAdmin } from "@/lib/admin-session";
-import { STATUSES, setRegistrationNotes, setRegistrationStatus, type RegistrationStatus } from "@/lib/registrations";
+import {
+  REGISTRATIONS_TAG,
+  STATUSES,
+  setRegistrationNotes,
+  setRegistrationStatus,
+  type RegistrationStatus,
+} from "@/lib/registrations";
 
 export type LoginState = { error?: string; username?: string };
 
@@ -37,6 +43,7 @@ export async function updateStatus(formData: FormData) {
   const status = String(formData.get("status") ?? "") as RegistrationStatus;
   if (!/^[0-9a-f-]{36}$/i.test(id) || !STATUSES.includes(status)) return;
   await setRegistrationStatus(id, status);
+  updateTag(REGISTRATIONS_TAG);
   refresh();
 }
 
@@ -48,5 +55,6 @@ export async function updateNotes(formData: FormData) {
   const notes = String(formData.get("notes") ?? "").trim().slice(0, 2000);
   if (!isId(id)) return;
   await setRegistrationNotes(id, notes);
+  updateTag(REGISTRATIONS_TAG);
   refresh();
 }

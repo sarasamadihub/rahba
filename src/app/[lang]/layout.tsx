@@ -11,8 +11,8 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 
 // Geometric Latin face close to the reference, paired with a geometric Arabic face.
-const latin = Urbanist({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-latin", display: "swap" });
-const arabic = Alexandria({ subsets: ["arabic"], weight: ["300", "400", "500", "600"], variable: "--font-arabic", display: "swap" });
+const latin = Urbanist({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-latin", display: "swap" });
+const arabic = Alexandria({ subsets: ["arabic"], weight: ["400", "500", "600"], variable: "--font-arabic", display: "swap" });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));

@@ -203,7 +203,7 @@ export function LanguageLearningVisual({ lang }: { lang: Locale }) {
         <div className="mt-3 space-y-2" dir="ltr">
           {bubbles.map((b) => (
             <div key={b.code} className={clsx("flex items-center gap-1.5", b.side === "end" && "flex-row-reverse")}>
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-soft text-[8.5px] font-bold text-brand-deep">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-soft text-[8.5px] font-semibold text-brand-deep">
                 {b.code}
               </span>
               <span
@@ -224,7 +224,7 @@ export function LanguageLearningVisual({ lang }: { lang: Locale }) {
           <div key={lvl} className="flex flex-1 items-center gap-1.5">
             <span
               className={clsx(
-                "grid h-6 w-6 shrink-0 place-items-center rounded-full text-[9.5px] font-bold",
+                "grid h-6 w-6 shrink-0 place-items-center rounded-full text-[9.5px] font-semibold",
                 i < 2 ? "bg-brand text-white" : "bg-surface text-muted",
               )}
             >

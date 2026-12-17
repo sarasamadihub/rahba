@@ -7,21 +7,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { WorkshopGallery } from "@/components/visuals/WorkshopGallery";
 
 export function Gallery({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  // Order matters: the grid repeats a 6-photo pattern (large, 2 tall, 1 wide, 2 small); landscape photos sit in the
-  // large/wide slots and portrait photos in the tall/small ones. Similar shots of the same session are kept apart.
-  const order = [
-    photos.drawingClass, // large
-    photos.fabricMeasuring,
-    photos.sessionTrainer,
-    photos.sessionTable, // wide
-    photos.sessionPresentation,
-    photos.sessionTrainees,
-    photos.cuttingTable, // large
-    photos.workshopTalk,
-    photos.fashionStudio,
-    photos.sessionGroup, // wide
-    photos.teamMeeting, // wide
-  ];
+  // Three distinct photos, shown as equal squares, none of them used elsewhere on the home page.
+  const order = [photos.sessionTable, photos.sessionTrainer, photos.sessionPresentation];
   const list = order.map((p) => ({ src: p.src, width: p.width, height: p.height, alt: p.alt[lang] }));
   const labels =
     lang === "ar"
@@ -39,7 +26,7 @@ export function Gallery({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           </Button>
         </Reveal>
         <div className="mt-12">
-          <WorkshopGallery photos={list} labels={labels} />
+          <WorkshopGallery photos={list} labels={labels} square />
         </div>
       </Container>
     </section>

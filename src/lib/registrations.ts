@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { cacheLife, cacheTag } from "next/cache";
 
 /**
  * Registrations storage (Supabase). Server-only: it uses the Supabase *secret* key, which must never reach the browser.
@@ -45,12 +46,36 @@ export async function insertRegistration(record: NewRegistration) {
   if (error) throw new Error(`Supabase insert failed: ${error.message}`);
 }
 
+/** Cache tag for the registrations list: expire it (updateTag) after every insert / status / notes change. */
+export const REGISTRATIONS_TAG = "registrations";
+
+/**
+ * Every registration, newest first. Cached on the server so browsing, filtering and paging the dashboard does not
+ * query Supabase on each click; the cache is cleared whenever a registration is added or edited (REGISTRATIONS_TAG),
+ * and refreshed at least every few minutes in case rows are changed directly in the Supabase dashboard.
+ */
 export async function listRegistrations(): Promise<Registration[]> {
+  "use cache";
+  cacheTag(REGISTRATIONS_TAG);
+  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
+
   const db = supabase();
   if (!db) return [];
-  const { data, error } = await db.from(TABLE).select("*").order("created_at", { ascending: false }).limit(5000);
-  if (error) throw new Error(`Supabase select failed: ${error.message}`);
-  return (data ?? []) as Registration[];
+  // Supabase returns at most 1000 rows per request, so read in batches until a short batch comes back.
+  const BATCH = 1000;
+  const all: Registration[] = [];
+  for (let from = 0; ; from += BATCH) {
+    const { data, error } = await db
+      .from(TABLE)
+      .select("*")
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: true })
+      .range(from, from + BATCH - 1);
+    if (error) throw new Error(`Supabase select failed: ${error.message}`);
+    all.push(...((data ?? []) as Registration[]));
+    if (!data || data.length < BATCH) break;
+  }
+  return all;
 }
 
 export async function setRegistrationStatus(id: string, status: RegistrationStatus) {

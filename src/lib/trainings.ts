@@ -93,7 +93,11 @@ export type Training = {
   duration: L; // TO CONFIRM
   schedule: L; // TO CONFIRM
   level: L;
-  priceFrom: number | null; // MAD / month, null = on request
+  priceFrom: number | null; // MAD, null = on request
+  /** What priceFrom covers: a month (default), the whole program, or one session. */
+  priceUnit?: "month" | "total" | "session";
+  /** Detailed price options from the Rahba price list, shown on the training page. */
+  offers?: { name: L; price: L; note?: L }[];
   trainers?: TrainerId[];
   learn: L[];
   forWho: L[];
@@ -102,6 +106,11 @@ export type Training = {
 
 const morningEvening: L = { en: "Morning or evening groups", ar: "مجموعات صباحية أو مسائية" };
 const beginner: L = { en: "Beginner to intermediate", ar: "من المبتدئ إلى المتوسط" };
+const beautyYearly = {
+  name: { en: "Beauty, hairdressing & makeup", ar: "التجميل والحلاقة والمكياج" },
+  price: { en: "250 MAD / month", ar: "250 درهم / شهر" },
+  note: { en: "Yearly offer: 2,400 MAD in 2 payments", ar: "العرض السنوي: 2,400 درهم على دفعتين" },
+};
 
 export const trainings: Training[] = [
   {
@@ -119,10 +128,22 @@ export const trainings: Training[] = [
       en: "A hands-on sewing program on professional machines. You learn to take measurements, cut, assemble and finish both modern clothing and traditional Moroccan garments. Strong trainees can join the Rahba production line and earn from their work.",
       ar: "برنامج تطبيقي في الخياطة على آلات مهنية. تتعلمين أخذ المقاسات والقص والتركيب والتشطيب للملابس العصرية واللباس المغربي التقليدي. ويمكن للمتدربات المتميزات الانضمام إلى خط إنتاج رحبة وتحقيق دخل من عملهن.",
     },
-    duration: { en: "6 – 9 months", ar: "6 إلى 9 أشهر" },
+    duration: { en: "12 months", ar: "12 شهراً" },
     schedule: morningEvening,
     level: { en: "No experience needed", ar: "لا يشترط أي مستوى" },
     priceFrom: 300,
+    offers: [
+      {
+        name: { en: "Modern sewing", ar: "الخياطة العصرية" },
+        price: { en: "300 MAD / month", ar: "300 درهم / شهر" },
+        note: { en: "Yearly offer: 3,000 MAD in 3 payments", ar: "العرض السنوي: 3,000 درهم على ثلاث دفعات" },
+      },
+      {
+        name: { en: "Modern & traditional sewing", ar: "الخياطة العصرية والبلدية" },
+        price: { en: "400 MAD / month", ar: "400 درهم / شهر" },
+        note: { en: "Yearly offer: 4,000 MAD in 3 payments", ar: "العرض السنوي: 4,000 درهم على ثلاث دفعات" },
+      },
+    ],
     trainers: ["kawtar"],
     learn: [
       { en: "Use and maintain a professional sewing machine", ar: "استعمال وصيانة آلة الخياطة المهنية" },
@@ -159,10 +180,22 @@ export const trainings: Training[] = [
       en: "Learn how a garment is designed before it is sewn: fashion sketching, pattern drafting, grading and building a small collection. Ideal after the sewing basics, or for women who want to design for the Rahba production line.",
       ar: "تعلمي كيف تُصمَّم القطعة قبل خياطتها: رسم الأزياء، الفصالة، تدرّج المقاسات وبناء مجموعة صغيرة. مثالي بعد أساسيات الخياطة أو للراغبات في التصميم لخط إنتاج رحبة.",
     },
-    duration: { en: "6 months", ar: "6 أشهر" },
+    duration: { en: "12 months", ar: "12 شهراً" },
     schedule: morningEvening,
     level: { en: "Basic sewing recommended", ar: "يُستحسن إتقان أساسيات الخياطة" },
-    priceFrom: 300,
+    priceFrom: 400,
+    offers: [
+      {
+        name: { en: "Fashion design", ar: "تصميم الأزياء" },
+        price: { en: "400 MAD / month", ar: "400 درهم / شهر" },
+        note: { en: "Yearly offer: 3,600 MAD in 3 payments of 1,200 MAD", ar: "العرض السنوي: 3,600 درهم على ثلاث دفعات، 1,200 درهم لكل دفعة" },
+      },
+      {
+        name: { en: "Pattern making (Modélisme)", ar: "الموديليزم (Modélisme)" },
+        price: { en: "500 MAD / month", ar: "500 درهم / شهر" },
+        note: { en: "Yearly offer: 4,800 MAD in 4 payments of 1,200 MAD", ar: "العرض السنوي: 4,800 درهم على أربع دفعات، 1,200 درهم لكل دفعة" },
+      },
+    ],
     trainers: ["kawtar"],
     learn: [
       { en: "Draw fashion figures and technical sketches", ar: "رسم الأشكال والرسومات التقنية للأزياء" },
@@ -233,10 +266,11 @@ export const trainings: Training[] = [
       en: "A practical hairdressing program covering hair care, cutting techniques, brushing, colouring and styling for weddings and events. You practise on models in a real salon setting.",
       ar: "برنامج تطبيقي في الحلاقة يشمل العناية بالشعر، تقنيات القص، البروشينغ، الصباغة وتسريحات الأعراس والمناسبات، مع التطبيق على نماذج في فضاء يشبه الصالون الحقيقي.",
     },
-    duration: { en: "6 months", ar: "6 أشهر" },
+    duration: { en: "12 months", ar: "12 شهراً" },
     schedule: morningEvening,
     level: beginner,
     priceFrom: 250,
+    offers: [beautyYearly],
     trainers: ["marwa"],
     learn: [
       { en: "Diagnose hair types and recommend care", ar: "تشخيص أنواع الشعر واقتراح العناية المناسبة" },
@@ -270,10 +304,11 @@ export const trainings: Training[] = [
       en: "Learn professional makeup from skin preparation to bridal looks, plus basic facial care and hygiene. You leave with practical experience and photos of your work to start finding clients.",
       ar: "تعلمي المكياج الاحترافي من تحضير البشرة إلى مكياج العرائس، إضافة إلى أساسيات العناية بالوجه والنظافة. تخرجين بخبرة عملية وصور لأعمالك لبداية جلب الزبونات.",
     },
-    duration: { en: "3 – 4 months", ar: "3 إلى 4 أشهر" },
+    duration: { en: "12 months", ar: "12 شهراً" },
     schedule: morningEvening,
     level: beginner,
     priceFrom: 250,
+    offers: [beautyYearly],
     trainers: ["marwa"],
     learn: [
       { en: "Prepare and treat different skin types", ar: "تحضير ومعالجة أنواع البشرة المختلفة" },
@@ -293,7 +328,99 @@ export const trainings: Training[] = [
     ],
   },
   {
+    slug: "bridal-hair-styling",
+    photo: "bridalStyling",
+    category: "beauty",
+    icon: "sparkles",
+    title: { en: "Bridal Hairstyling (Mchitat)", ar: "المشيطات وتزيين العرائس" },
+    short: {
+      en: "One intensive month of bridal hairstyling, with the chedda and amira fitting offered.",
+      ar: "شهر تطبيقي مكثف في المشيطات وتسريحات العرائس، مع تركيب الشدة والأميرة هدية.",
+    },
+    description: {
+      en: "A one-month practical course in bridal hairstyling (mchitat) and bride preparation. The fitting of the traditional chedda and amira headpieces is included as a gift. You finish with a training certificate and hands-on practice to start working.",
+      ar: "تكوين تطبيقي لمدة شهر في المشيطات وتسريحات العرائس، مع تركيب الشدة والأميرة هدية. تحصلين في النهاية على شهادة تكوين وتطبيق عملي للاستعداد لدخول مجال العمل.",
+    },
+    duration: { en: "1 month", ar: "شهر واحد" },
+    schedule: morningEvening,
+    level: beginner,
+    priceFrom: 1499,
+    priceUnit: "total",
+    offers: [
+      { name: { en: "One specialty", ar: "تخصص واحد" }, price: { en: "1,499 MAD", ar: "1,499 درهم" } },
+      { name: { en: "Two specialties", ar: "تخصصان" }, price: { en: "2,799 MAD", ar: "2,799 درهم" } },
+    ],
+    trainers: ["marwa"],
+    learn: [
+      { en: "Bridal hairstyles (mchitat)", ar: "المشيطات وتسريحات العرائس" },
+      { en: "Fitting the chedda and amira headpieces", ar: "تركيب الشدة والأميرة" },
+      { en: "Preparing a bride for her big day", ar: "تزيين العروس وتحضيرها ليوم العرس" },
+    ],
+    forWho: [
+      { en: "Women who want to work with brides quickly", ar: "الراغبات في العمل مع العرائس بسرعة" },
+      { en: "Hairdressers adding a specialty", ar: "الحلاقات الراغبات في إضافة تخصص" },
+    ],
+    modules: [
+      { title: { en: "Mchitat", ar: "المشيطات" }, text: { en: "Bridal hairstyles step by step.", ar: "تسريحات العرائس خطوة بخطوة." } },
+      { title: { en: "Chedda & amira", ar: "الشدة والأميرة" }, text: { en: "Fitting traditional headpieces.", ar: "تركيب الحلي التقليدية للعروس." } },
+      { title: { en: "Practice & certificate", ar: "التطبيق والشهادة" }, text: { en: "Real practice, then your certificate.", ar: "تطبيق عملي، ثم شهادة التكوين." } },
+    ],
+  },
+  {
+    slug: "intensive-programs",
+    photo: "sewingMachine",
+    category: "fashion",
+    icon: "scissors",
+    title: { en: "Intensive Programs (6 months)", ar: "التكوينات المهنية المكثفة (6 أشهر)" },
+    short: {
+      en: "Double the training hours, a focus on practice, a certificate and project support.",
+      ar: "ساعات تدريب مضاعفة، تركيز على التطبيق، شهادة ومواكبة المشاريع.",
+    },
+    description: {
+      en: "Six-month programs with double the training hours, focused on hands-on practice and professional readiness, with a certificate and support to launch your own project.",
+      ar: "برامج تكوينية لمدة 6 أشهر بساعات تدريب مضاعفة، مع التركيز على الجانب التطبيقي والتأهيل المهني، إضافة إلى الشهادة ومواكبة المشاريع.",
+    },
+    duration: { en: "6 months", ar: "6 أشهر" },
+    schedule: morningEvening,
+    level: { en: "No experience needed", ar: "لا يشترط أي مستوى" },
+    priceFrom: 500,
+    offers: [
+      {
+        name: { en: "Offer 1: Sewing, pattern cutting & hairdressing", ar: "العرض الأول: الخياطة والفصالة والحلاقة" },
+        price: { en: "500 MAD / month", ar: "500 درهم / شهر" },
+        note: { en: "3,000 MAD in total", ar: "المجموع: 3,000 درهم" },
+      },
+      {
+        name: {
+          en: "Offer 2: Modern & traditional sewing, pattern making & fashion design",
+          ar: "العرض الثاني: الخياطة العصرية والبلدية والموديليزم وتصميم الأزياء",
+        },
+        price: { en: "600 MAD / month", ar: "600 درهم / شهر" },
+        note: {
+          en: "3,600 MAD in total — 3,000 MAD when paid in full (600 MAD off), payable in 2 instalments",
+          ar: "المجموع: 3,600 درهم — 3,000 درهم عند الأداء الكلي (تخفيض 600 درهم)، مع إمكانية الأداء على مرتين",
+        },
+      },
+    ],
+    trainers: ["kawtar", "marwa"],
+    learn: [
+      { en: "Twice the practice hours of a standard program", ar: "ضعف ساعات التطبيق مقارنة بالتكوين العادي" },
+      { en: "Professional skills ready for work", ar: "مهارات مهنية جاهزة لسوق الشغل" },
+      { en: "Support to launch your own project", ar: "مواكبة لإطلاق مشروعك الخاص" },
+    ],
+    forWho: [
+      { en: "Women who want a profession fast", ar: "النساء الراغبات في حرفة بسرعة" },
+      { en: "Future workshop or salon owners", ar: "صاحبات ورشة أو صالون في المستقبل" },
+    ],
+    modules: [
+      { title: { en: "Foundations", ar: "الأساسيات" }, text: { en: "Tools, techniques, safety.", ar: "الأدوات، التقنيات، السلامة." } },
+      { title: { en: "Intensive practice", ar: "تطبيق مكثف" }, text: { en: "Real pieces every week.", ar: "إنجاز قطع حقيقية كل أسبوع." } },
+      { title: { en: "Certificate & project", ar: "الشهادة والمشروع" }, text: { en: "Certificate and project coaching.", ar: "الشهادة ومواكبة المشروع." } },
+    ],
+  },
+  {
     slug: "embroidery-handicrafts",
+    photo: "embroidery",
     category: "fashion",
     icon: "flower",
     title: { en: "Embroidery & Handicrafts", ar: "التطريز والصناعات اليدوية" },
@@ -323,6 +450,7 @@ export const trainings: Training[] = [
   },
   {
     slug: "accessories-bag-making",
+    photo: "bagAccessories",
     category: "fashion",
     icon: "bag",
     title: { en: "Accessories & Bag Making", ar: "صناعة الإكسسوارات والحقائب" },
@@ -369,6 +497,14 @@ export const trainings: Training[] = [
     schedule: { en: "Afternoon & evening, weekends", ar: "بعد الزوال والمساء، وعطلة نهاية الأسبوع" },
     level: { en: "All levels — placement test", ar: "جميع المستويات — اختبار تحديد المستوى" },
     priceFrom: 250,
+    offers: [
+      { name: { en: "Monthly payment", ar: "الأداء الشهري" }, price: { en: "250 MAD / month", ar: "250 درهم / شهر" } },
+      {
+        name: { en: "6-month offer", ar: "عرض 6 أشهر" },
+        price: { en: "200 MAD / month", ar: "200 درهم / شهر" },
+        note: { en: "When the 6 months are paid in advance", ar: "عند الأداء الكلي المسبق" },
+      },
+    ],
     learn: [
       { en: "Hold everyday conversations", ar: "إجراء محادثات يومية" },
       { en: "Improve pronunciation and listening", ar: "تحسين النطق والاستماع" },
@@ -387,6 +523,7 @@ export const trainings: Training[] = [
   },
   {
     slug: "academic-support",
+    photo: "academicClass",
     category: "academic",
     icon: "book",
     title: { en: "Academic Support & Exam Prep", ar: "الدعم المدرسي والتحضير للامتحانات" },
@@ -402,6 +539,15 @@ export const trainings: Training[] = [
     schedule: { en: "After school & weekends", ar: "بعد المدرسة وعطلة نهاية الأسبوع" },
     level: { en: "Primary to Baccalaureate", ar: "من الابتدائي إلى الباكالوريا" },
     priceFrom: 200,
+    offers: [
+      { name: { en: "All school levels", ar: "جميع المستويات" }, price: { en: "300 MAD / month", ar: "300 درهم / شهر" } },
+      { name: { en: "1st & 2nd year of primary", ar: "المستوى الأول والثاني ابتدائي" }, price: { en: "200 MAD / month", ar: "200 درهم / شهر" } },
+      {
+        name: { en: "Learning difficulties support", ar: "مواكبة صعوبات التعلم" },
+        price: { en: "100 MAD / session", ar: "100 درهم للحصة" },
+        note: { en: "Individual sessions for reading, writing and core skills", ar: "حصص فردية لتقوية القراءة والكتابة والمهارات الأساسية" },
+      },
+    ],
     learn: [
       { en: "Close gaps in core subjects", ar: "سد الثغرات في المواد الأساسية" },
       { en: "Build study methods and confidence", ar: "بناء منهجية الدراسة والثقة" },
@@ -412,6 +558,70 @@ export const trainings: Training[] = [
       { title: { en: "Diagnosis", ar: "التشخيص" }, text: { en: "Level check and plan.", ar: "تحديد المستوى ووضع خطة." } },
       { title: { en: "Weekly sessions", ar: "حصص أسبوعية" }, text: { en: "Subject tutoring in small groups.", ar: "دعم في المواد بمجموعات صغيرة." } },
       { title: { en: "Exam sprint", ar: "التحضير للامتحان" }, text: { en: "Mock exams before national tests.", ar: "امتحانات تجريبية قبل الامتحانات الوطنية." } },
+    ],
+  },
+  {
+    slug: "bac-libre-2027",
+    photo: "bacExam",
+    category: "academic",
+    icon: "book",
+    title: { en: "Independent Baccalaureate Prep 2027", ar: "التحضير للباك الحر 2027" },
+    short: {
+      en: "Revision and follow-up in science or literary subjects, following the official program.",
+      ar: "دروس مراجعة ومواكبة للمواد العلمية أو الأدبية وفق البرنامج الدراسي.",
+    },
+    description: {
+      en: "Revision classes and follow-up for candidates sitting the 2027 independent baccalaureate (bac libre), in science or literary subjects, following the official school program.",
+      ar: "دروس مراجعة ومواكبة للمترشحين لامتحان الباكالوريا الحرة 2027، في المواد العلمية أو الأدبية وفق البرنامج الدراسي.",
+    },
+    duration: { en: "Monthly, until the 2027 exam", ar: "شهرياً إلى غاية امتحان 2027" },
+    schedule: { en: "Afternoon & evening, weekends", ar: "بعد الزوال والمساء، وعطلة نهاية الأسبوع" },
+    level: { en: "Bac libre candidates", ar: "المترشحون للباك الحر" },
+    priceFrom: 300,
+    offers: [
+      { name: { en: "One subject", ar: "مادة واحدة" }, price: { en: "300 MAD / month", ar: "300 درهم / شهر" } },
+      { name: { en: "Three subjects", ar: "ثلاث مواد" }, price: { en: "600 MAD / month", ar: "600 درهم / شهر" } },
+    ],
+    learn: [
+      { en: "Review the official program subject by subject", ar: "مراجعة البرنامج الدراسي مادةً بمادة" },
+      { en: "Practise on past exam papers", ar: "التدرب على امتحانات سابقة" },
+      { en: "Organise your revision until exam day", ar: "تنظيم المراجعة إلى يوم الامتحان" },
+    ],
+    forWho: [{ en: "Adults and young people sitting the bac libre", ar: "الشباب والكبار المترشحون للباك الحر" }],
+    modules: [
+      { title: { en: "Placement", ar: "تحديد المستوى" }, text: { en: "Choose your subjects and plan.", ar: "اختيار المواد ووضع خطة." } },
+      { title: { en: "Weekly lessons", ar: "دروس أسبوعية" }, text: { en: "Science or literary subjects.", ar: "المواد العلمية أو الأدبية." } },
+      { title: { en: "Exam training", ar: "التدرب على الامتحان" }, text: { en: "Mock exams before the national test.", ar: "امتحانات تجريبية قبل الامتحان الوطني." } },
+    ],
+  },
+  {
+    slug: "law-university-support",
+    photo: "lawScales",
+    category: "academic",
+    icon: "book",
+    title: { en: "University Support — Law", ar: "الدعم الجامعي – تخصص القانون" },
+    short: {
+      en: "Help for law students to understand courses, master the method and prepare exams.",
+      ar: "دعم ومواكبة لطلبة القانون في استيعاب المواد والمنهجية والتحضير للامتحانات.",
+    },
+    description: {
+      en: "Support classes for law students: understanding the legal subjects, mastering the legal method and preparing for university exams.",
+      ar: "دروس دعم ومواكبة لطلبة القانون في استيعاب المواد القانونية والمنهجية والتحضير للامتحانات.",
+    },
+    duration: { en: "Monthly, all university year", ar: "شهرياً طوال السنة الجامعية" },
+    schedule: { en: "Afternoon & evening, weekends", ar: "بعد الزوال والمساء، وعطلة نهاية الأسبوع" },
+    level: { en: "Law students", ar: "طلبة القانون" },
+    priceFrom: 300,
+    learn: [
+      { en: "Understand the core legal subjects", ar: "استيعاب المواد القانونية الأساسية" },
+      { en: "Master the legal method (case analysis, dissertation)", ar: "إتقان المنهجية القانونية (التعليق، التحليل)" },
+      { en: "Prepare for university exams", ar: "التحضير للامتحانات الجامعية" },
+    ],
+    forWho: [{ en: "Law students at every year", ar: "طلبة القانون في جميع السنوات" }],
+    modules: [
+      { title: { en: "Courses", ar: "المواد" }, text: { en: "Clear explanations of each subject.", ar: "شرح واضح لكل مادة." } },
+      { title: { en: "Method", ar: "المنهجية" }, text: { en: "Answering legal questions step by step.", ar: "الإجابة عن الأسئلة القانونية خطوة بخطوة." } },
+      { title: { en: "Exams", ar: "الامتحانات" }, text: { en: "Revision and practice tests.", ar: "المراجعة والتمارين التطبيقية." } },
     ],
   },
   {
@@ -459,10 +669,17 @@ export const trainings: Training[] = [
       en: "A guided program for women who want to launch an income-generating activity: shaping the idea, a simple business plan, branding, Instagram & WhatsApp marketing, pricing and customer service — with one-to-one follow-up.",
       ar: "برنامج مواكبة للنساء الراغبات في إطلاق نشاط مدر للدخل: بلورة الفكرة، خطة عمل مبسطة، العلامة التجارية، التسويق عبر إنستغرام وواتساب، التسعير وخدمة الزبناء، مع متابعة فردية.",
     },
-    duration: { en: "3 months + follow-up", ar: "3 أشهر + متابعة" },
+    duration: { en: "3 months", ar: "3 أشهر" },
     schedule: { en: "Weekly workshop + 1:1 sessions", ar: "ورشة أسبوعية + جلسات فردية" },
     level: { en: "You have a skill or an idea", ar: "لديك مهارة أو فكرة" },
-    priceFrom: null,
+    priceFrom: 499,
+    offers: [
+      {
+        name: { en: "RHABA Business Support", ar: "RHABA BUSINESS SUPPORT" },
+        price: { en: "499 MAD / month", ar: "499 درهماً / شهر" },
+        note: { en: "3 months — 1,497 MAD in total", ar: "المدة 3 أشهر — المجموع 1,497 درهماً" },
+      },
+    ],
     trainers: ["sara", "bouthaina"],
     learn: [
       { en: "Validate your idea with real customers", ar: "اختبار فكرتك مع زبناء حقيقيين" },

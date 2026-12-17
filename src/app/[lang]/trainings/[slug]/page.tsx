@@ -66,7 +66,12 @@ export default async function TrainingDetail({ params }: PageProps<"/[lang]/trai
     url: `${site.url}/${lang}/trainings/${t.slug}`,
     provider: { "@type": "EducationalOrganization", name: "Rahba Center", url: site.url },
     ...(t.priceFrom != null && {
-      offers: { "@type": "Offer", price: t.priceFrom, priceCurrency: "MAD", category: lang === "ar" ? "شهري" : "Monthly" },
+      offers: {
+        "@type": "Offer",
+        price: t.priceFrom,
+        priceCurrency: "MAD",
+        ...((t.priceUnit ?? "month") === "month" && { category: lang === "ar" ? "شهري" : "Monthly" }),
+      },
     }),
   };
 
@@ -189,6 +194,22 @@ export default async function TrainingDetail({ params }: PageProps<"/[lang]/trai
                 <div className="absolute -end-16 -top-16 h-40 w-40 rounded-full bg-brand-glow/35 blur-3xl" aria-hidden />
                 <p className="relative text-[13px] font-medium text-brand">{dict.detail.sideTitle}</p>
                 <Price training={t} dict={dict} big className="relative mt-3 block text-[15px]" />
+                {t.offers && t.offers.length > 0 && (
+                  <div className="relative mt-6 border-t border-line pt-6">
+                    <h2 className="text-[13px] font-medium text-brand">{dict.detail.offersTitle}</h2>
+                    <ul className="mt-3 space-y-2.5">
+                      {t.offers.map((o) => (
+                        <li key={o.name.en} className="rounded-2xl bg-surface p-3.5">
+                          <div className="flex items-baseline justify-between gap-3">
+                            <span className="text-[14px] font-medium text-ink">{o.name[lang]}</span>
+                            <span className="shrink-0 text-[14px] font-semibold text-ink">{o.price[lang]}</span>
+                          </div>
+                          {o.note && <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{o.note[lang]}</p>}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 <ul className="relative mt-6 space-y-3 border-t border-line pt-6 text-[14px] text-ink-soft">
                   <li className="flex items-center gap-3"><Hammer className="h-4 w-4 text-brand" />{dict.detail.practice}</li>
                   <li className="flex items-center gap-3"><Wallet className="h-4 w-4 text-brand" />{dict.detail.payment}</li>
