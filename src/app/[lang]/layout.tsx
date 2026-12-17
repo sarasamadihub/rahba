@@ -36,7 +36,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       description: dict.meta.description,
       locale: lang === "ar" ? "ar_MA" : "en_US",
       url: `/${lang}`,
-      images: [{ url: "/images/rahba/cutting-table.webp", width: 1280, height: 960, alt: dict.meta.title }],
+      // Link preview (WhatsApp, Facebook…): JPEG 1200×630, the format every app shows. A new file name forces apps to refresh.
+      images: [{ url: "/images/rahba/share-rahba.jpg", width: 1200, height: 630, type: "image/jpeg", alt: dict.meta.title }],
     },
     twitter: { card: "summary_large_image", title: dict.meta.title, description: dict.meta.description },
     icons: { icon: "/brand/rahba-mark.png" },

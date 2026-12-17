@@ -1,6 +1,6 @@
 export const site = {
   name: "Rahba Center",
-  url: "https://rahba-center.vercel.app",
+  url: "https://www.rahbacenter.com",
   phoneDisplay: "+212 653 65 12 25",
   phoneTel: "+212653651225",
   whatsapp: "212653651225",
