@@ -47,7 +47,7 @@ export function TrainingVisual({
           fill
           sizes={sizes}
           priority={priority}
-          className="object-cover object-[50%_30%] transition duration-700 group-hover:scale-[1.04]"
+          className="object-cover object-[50%_30%]"
         />
       </div>
     );
@@ -61,7 +61,7 @@ export function TrainingVisual({
         <circle cx="100" cy="60" r="52" fill="none" stroke="currentColor" strokeDasharray="2 4" />
       </svg>
       <div className="absolute inset-0 grid place-items-center">
-        <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white text-brand shadow-[var(--shadow-float)] transition duration-500 group-hover:-translate-y-1 group-hover:rotate-[-4deg]">
+        <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white text-brand shadow-[var(--shadow-float)]">
           <Icon className="h-7 w-7" strokeWidth={1.6} />
         </span>
       </div>

@@ -3,7 +3,6 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 import clsx from "clsx";
-import { AnimatePresence, motion } from "motion/react";
 
 type Item = { slug: string; category: string; node: ReactNode };
 type Cat = { id: string; label: string; count: number };
@@ -45,23 +44,13 @@ export function TrainingsBrowser({ items, cats, allLabel, countLabel }: { items:
           </span>
         </div>
       </div>
-      <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {visible.map((i) => (
-            <motion.div
-              key={i.slug}
-              layout
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.3 }}
-              className="h-full"
-            >
-              {i.node}
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((i) => (
+          <div key={i.slug} className="h-full">
+            {i.node}
+          </div>
+        ))}
+      </div>
     </>
   );
 }

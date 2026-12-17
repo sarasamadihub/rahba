@@ -232,7 +232,7 @@ export default async function TrainingDetail({ params }: PageProps<"/[lang]/trai
       <section className="bg-canvas py-20 sm:py-24">
         <Container>
           <h2 className="mb-10 text-3xl font-semibold text-ink">{dict.detail.related}</h2>
-          <div className="swipe-row sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 sm:[&>*]:min-w-0">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
               <TrainingCard key={r.slug} training={r} lang={lang} dict={dict} />
             ))}

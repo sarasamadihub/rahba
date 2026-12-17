@@ -16,11 +16,9 @@ export function FeaturedTrainings({ lang, dict }: { lang: Locale; dict: Dictiona
             {dict.featured.cta} ({trainings.length})
           </Button>
         </Reveal>
-        <div className="swipe-row mt-12 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 sm:[&>*]:min-w-0">
-          {featured.map((t, i) => (
-            <Reveal key={t.slug} delay={(i % 3) * 0.08} className="h-full min-w-0">
-              <TrainingCard training={t} lang={lang} dict={dict} />
-            </Reveal>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((t) => (
+            <TrainingCard key={t.slug} training={t} lang={lang} dict={dict} />
           ))}
         </div>
       </Container>

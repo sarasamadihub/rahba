@@ -24,7 +24,7 @@ export function TrainingCard({ training, lang, dict }: { training: Training; lan
   const category = categories.find((c) => c.id === training.category)!;
   const href = `/${lang}/trainings/${training.slug}`;
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line/80 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-float)]">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line/80 bg-white">
       <div className="relative p-2 pb-0">
         <TrainingVisual training={training} lang={lang} className="aspect-[16/10] rounded-[1.1rem]" />
         <span className="absolute start-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[11.5px] font-medium text-ink shadow-sm backdrop-blur">
